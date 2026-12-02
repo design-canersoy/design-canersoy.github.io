@@ -12,6 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Can Ersoy">
 <meta name="theme-color" content="#000000">
+<link rel="preload" href="fonts/livvic-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -27,6 +28,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Can Ersoy","alternateName":["Can Ersoy Design","Ahmet Can Ersoy"],"url":"https://design-canersoy.github.io/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Can Ersoy","alternateName":"Ahmet Can Ersoy","jobTitle":"Creative Designer","address":{"@type":"PostalAddress","addressLocality":"Berlin","addressCountry":"DE"},"alumniOf":["Hochschule Anhalt","Bahçeşehir University"],"sameAs":["https://www.linkedin.com/in/canersoy-design","https://www.instagram.com/a.canersoyy"]}</script>
 <style>
+@font-face { font-family: 'Livvic'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/livvic-latin-700-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 300; font-display: swap; src: url(fonts/barlow-latin-300-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 300; font-display: swap; src: url(fonts/barlow-latin-ext-300-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/barlow-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -71,8 +73,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   height: var(--bar); display: flex; align-items: center; justify-content: space-between;
   padding-left: max(30px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px));
 }
-.logo { display: block; line-height: 0; text-decoration: none; }
-.logo img { height: 38px; width: auto; }
+.wordmark { font-family: "Livvic", var(--font); font-weight: 700; color: #f47b3a; letter-spacing: -.01em; }
+.logo { display: block; text-decoration: none; font-size: 24px; line-height: 1; white-space: nowrap; }
 .lang { font-size: 18px; font-weight: 400; text-decoration: none; }
 .lang:hover, .bottomnav a:hover { color: var(--orange); }
 .menu-btn { display: none; font-size: 18px; }
@@ -91,19 +93,38 @@ body[data-view="home"] .topbar { display: none; }
 
 /* ---------- Home grid ---------- */
 .home-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
   height: calc(100vh - var(--bar) - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px));
   height: calc(100dvh - var(--bar) - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px));
   min-height: 560px;
 }
-.tile { position: relative; overflow: hidden; display: block; text-decoration: none; color: var(--white); min-width: 0; }
+.tile { position: relative; overflow: hidden; display: block; text-decoration: none; color: var(--white); min-width: 0; grid-column: span 4; }
+.tile-new { background: var(--cyan); }
+.tile-new img { mix-blend-mode: multiply; }
 .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
 .tile-name { background: var(--surface); transition: background-color .5s ease; cursor: pointer; -webkit-tap-highlight-color: transparent; display: flex; flex-direction: column; justify-content: flex-end;
   padding: clamp(14px, 1.8vw, 26px); padding-left: max(clamp(14px, 1.8vw, 26px), env(safe-area-inset-left, 0px)); }
-.tile-name h1 { margin: 0; line-height: 0; }
-.tile-name h1 img { width: min(100%, clamp(220px, 31vw, 560px)); height: auto; }
-.tile-name p { margin: clamp(10px, 1.2vw, 18px) 0 0 4px; color: var(--white); font-weight: 300; font-size: clamp(15px, 1.25vw, 22px); line-height: 1.3; }
-.tile-feature img { object-position: 0% 30%; }
+.tile-name { container-type: size; }
+.tile-name h1 { margin: 0; font-size: clamp(64px, 9vw, 190px); line-height: .86; }
+@supports (width: 1cqw) {
+  .tile-name h1 { font-size: min(calc((100cqw - 2 * clamp(14px, 1.8vw, 26px)) / 2.7), calc((100cqh - 2 * clamp(14px, 1.8vw, 26px) - 72px) / 1.86)); }
+}
+.tile-name h1 span { display: block; }
+.tile-name p { margin: clamp(10px, 1.2vw, 18px) 0 0 .08em; color: var(--white); font-weight: 300; font-size: clamp(15px, 1.25vw, 22px); line-height: 1.3; white-space: nowrap; }
+.tile-feature { background: #111; }
+.slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.2s ease; }
+.slide.is-on { opacity: 1; z-index: 1; }
+.slide img { will-change: transform; }
+.slide.is-on img { animation: drift 7s ease-out both; }
+@keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
+.slide-seoul img { object-position: 0% 30%; }
+.tile-feature .tag { background: linear-gradient(to top, rgba(0,0,0,.86), rgba(0,0,0,.55) 45%, rgba(0,0,0,.1)); }
+.slide-erkosan img { object-position: 0% 50%; }
+.soon { position: absolute; z-index: 3; top: clamp(14px, 1.8vw, 26px); right: clamp(14px, 1.8vw, 26px); padding: 6px 14px 7px; border-radius: 999px;
+  background: var(--orange); color: var(--black); font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: .01em; pointer-events: none; }
+.dots { position: absolute; z-index: 3; right: clamp(14px, 1.8vw, 26px); bottom: clamp(16px, 2vw, 28px); display: flex; gap: 8px; }
+.dots button { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.45); transition: background .3s ease, transform .3s ease; }
+.dots button[aria-current="true"] { background: var(--white); transform: scale(1.25); }
 .tile-portrait img { object-position: 50% 22%; }
 
 /* project name on hover */
@@ -324,17 +345,19 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .menu-legal a { color: #bdbdbd; }
 .menu-close { align-self: flex-end; font-size: 30px; font-weight: 200; margin-top: 28px; }
 .menu-name { margin-top: 36px; }
-.menu-name strong { display: block; line-height: 0; }
-.menu-name strong img { width: min(100%, 360px); height: auto; }
+.menu-name strong { display: block; font-size: clamp(72px, 22vw, 120px); line-height: .86; }
+.menu-name strong span { display: block; }
 .menu-name span { display: block; margin-top: 22px; font-weight: 300; font-size: 24px; line-height: 1.25; }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1024px) {
   .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; height: auto; min-height: 0; }
   .tile { aspect-ratio: 436 / 482; }
-  .tile-name h1 img { width: min(100%, 52vw); }
-  .tile-name p { font-size: clamp(16px, 2.6vw, 24px); max-width: 14em; }
-  .tile-portrait { order: 6; }
+  .tile { grid-column: auto; }
+  .tile-feature { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .tile-name { grid-column: 1 / -1 !important; aspect-ratio: auto; container-type: inline-size; padding-block: 48px 44px; }
+  .tile-name h1 { font-size: min(calc((100vw - 2 * clamp(14px, 1.8vw, 26px)) / 2.7), 200px); }
+  .tile-name p { font-size: clamp(16px, 2.6vw, 24px); }
 }
 
 /* ---------- Phone ---------- */
@@ -348,15 +371,14 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
   .home-grid { grid-template-columns: 1fr; }
   .tile { aspect-ratio: 4 / 3.4; }
   .tile-name { aspect-ratio: auto; padding: 36px 24px 40px; }
-  .tile-name h1 img { width: min(100%, 78vw); }
-  .tile-name p { font-size: 22px; margin-left: 6px; }
+  .tile-name p { font-size: clamp(17px, 5vw, 22px); }
+  .tile-name h1 { font-size: calc((100vw - 48px) / 2.7); }
   .tile-portrait { aspect-ratio: 4 / 5; }
   .works { grid-template-columns: 1fr; padding-top: 24px; gap: 28px; }
   .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .contact { justify-content: flex-start; padding-top: 72px; min-height: 0; }
   .reach { grid-template-columns: 1fr; }
   .menu nav a { font-size: 38px; }
-  .menu-name strong img { width: min(100%, 78vw); }
 }
 </style>
 </head>
@@ -365,7 +387,7 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
 
 
 <header class="topbar">
-  <a class="logo" href="#" data-route="home" aria-label="Can Ersoy – Home"><img src="images/can-ersoy.svg" alt="Can Ersoy" width="429" height="295"></a>
+  <a class="logo wordmark" href="#" data-route="home" aria-label="Can Ersoy – Home">Can Ersoy</a>
   <a class="lang" href="#" data-toggle-lang><span data-l="en">DE</span><span data-l="de">EN</span></a>
   <button class="menu-btn" type="button" id="menu-open" aria-controls="menu" aria-expanded="false"><span data-l="en">Menu</span><span data-l="de">Menü</span></button>
 </header>
@@ -374,12 +396,20 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
   <!-- ============ HOME ============ -->
   <section data-view="home" class="home-grid" aria-label="Home">
     <div class="tile tile-name">
-      <h1><img src="images/can-ersoy.svg" alt="Can Ersoy" width="429" height="295"></h1>
-      <p><span data-l="en">Berlin-based <br>Creative Designer</span><span data-l="de">Creative Designer <br>aus Berlin</span></p>
+      <h1 class="wordmark"><span>Can</span><span>Ersoy</span></h1>
+      <p><span data-l="en">Berlin-based Creative Designer</span><span data-l="de">Creative Designer aus Berlin</span></p>
     </div>
-    <div class="tile tile-feature" tabindex="0">
-      <img src="images/home-seoul-select.jpg" alt="Seoul Select – brand design concepts, cover" width="1400" height="1133">
-      <span class="tag"><strong>Seoul Select</strong><span data-l="en">Brand Design</span><span data-l="de">Branddesign</span></span>
+    <div class="tile tile-feature" tabindex="0" aria-roledescription="carousel" aria-label="Upcoming projects">
+      <figure class="slide slide-seoul is-on">
+        <img src="images/home-seoul-select.jpg" alt="Seoul Select – brand design concepts, cover" width="1400" height="1133">
+        <span class="tag"><strong>Seoul Select</strong><span data-l="en">Brand Design</span><span data-l="de">Branddesign</span></span>
+      </figure>
+      <figure class="slide slide-erkosan">
+        <img src="images/home-erkosan.jpg" alt="Erkosan Kalıp website hero image" width="1406" height="798" loading="lazy">
+        <span class="tag"><strong>Erkosan Kalıp</strong><span data-l="en">Branding, WordPress website</span><span data-l="de">Branding, WordPress-Website</span></span>
+      </figure>
+      <span class="soon"><span data-l="en">Coming soon</span><span data-l="de">Demnächst</span></span>
+      <div class="dots"><button type="button" aria-label="Seoul Select" aria-current="true"></button><button type="button" aria-label="Erkosan Kalıp"></button></div>
     </div>
     <div class="tile tile-portrait">
       <img src="images/portrait.jpg" alt="Portrait of Can Ersoy" width="448" height="600">
@@ -388,13 +418,13 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
       <img src="images/home-purenest.jpg" alt="Purenest website on a laptop" width="1600" height="900">
       <span class="tag"><strong>Purenest</strong><span data-l="en">Branding, E-commerce system</span><span data-l="de">Branding, E-Commerce-System</span></span>
     </a>
-    <div class="tile" tabindex="0">
-      <img src="images/home-erkosan.jpg" alt="Erkosan Kalıp website hero image" width="1406" height="798">
-      <span class="tag"><strong>Erkosan Kalıp</strong><span data-l="en">Branding, WordPress website · coming soon</span><span data-l="de">Branding, WordPress-Website · demnächst</span></span>
-    </div>
     <a class="tile" href="#awareness-campaign">
       <img src="images/home-awareness.jpg" alt="Campaign posters on a street facade" width="1600" height="900">
       <span class="tag"><strong><span data-l="en">Social Awareness Campaign</span><span data-l="de">Social-Awareness-Kampagne</span></strong><span data-l="en">Concept, FCB Health Reaktor</span><span data-l="de">Konzept, FCB Health Reaktor</span></span>
+    </a>
+    <a class="tile tile-new" href="#lines-of-arrival">
+      <img src="images/booklet-mockup-quote.jpg" alt="Lines of Arrival booklet, open spread" width="1600" height="900">
+      <span class="tag"><strong>Lines of Arrival</strong><span data-l="en">Editorial, photography booklet</span><span data-l="de">Editorial, Fotobuch</span></span>
     </a>
   </section>
 
@@ -914,7 +944,7 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
   </nav>
   <button type="button" class="menu-close" id="menu-close"><span data-l="en">Close ✕</span><span data-l="de">Schließen ✕</span></button>
   <p class="legal-links menu-legal"><a href="#impressum" data-route="impressum">Impressum</a> · <a href="#datenschutz" data-route="datenschutz"><span data-l="en">Privacy policy</span><span data-l="de">Datenschutz</span></a></p>
-  <div class="menu-name"><strong><img src="images/can-ersoy.svg" alt="Can Ersoy" width="429" height="295"></strong><span data-l="en">Berlin-based<br>Creative Designer</span><span data-l="de">Creative Designer<br>aus Berlin</span></div>
+  <div class="menu-name"><strong class="wordmark"><span>Can</span><span>Ersoy</span></strong><span data-l="en">Berlin-based<br>Creative Designer</span><span data-l="de">Creative Designer<br>aus Berlin</span></div>
 </div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image">
@@ -970,6 +1000,18 @@ figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
     if (themeMeta) themeMeta.setAttribute('content', surface);
   }
   document.querySelector('.tile-name').addEventListener('click', shuffleSurface);
+
+  // upcoming projects: crossfade every 5 s, paused on hover/focus
+  var feat = document.querySelector('.tile-feature'), slides = feat.querySelectorAll('.slide'), dots = feat.querySelectorAll('.dots button'), si = 0, paused = false;
+  function showSlide(i) {
+    si = (i + slides.length) % slides.length;
+    slides.forEach(function (sl, k) { sl.classList.toggle('is-on', k === si); });
+    dots.forEach(function (d, k) { d.setAttribute('aria-current', k === si ? 'true' : 'false'); });
+  }
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { showSlide(k); }); });
+  ['mouseenter', 'focusin'].forEach(function (ev) { feat.addEventListener(ev, function () { paused = true; }); });
+  ['mouseleave', 'focusout'].forEach(function (ev) { feat.addEventListener(ev, function () { paused = false; }); });
+  setInterval(function () { if (!paused && !document.hidden && document.body.getAttribute('data-view') === 'home') showSlide(si + 1); }, 5000);
 
   function route() {
     var p = parse();
